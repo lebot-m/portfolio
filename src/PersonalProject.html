@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mattéo LE BOT — Portfolio Développeur</title>
+    <link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<canvas id="cyber-globe"></canvas>
+<div class="bg-vignette"></div>
+
+<nav id="nav">
+    <a href="#presentation" class="brand">
+        <span class="status-dot"></span>
+        LE BOT <span>Mattéo</span>
+    </a>
+
+    <div class="liensBurger">
+        <a href="#presentation">Présentation</a>
+        <a href="../index.html#Formations">Formations</a>
+        <a href="../index.html#projets">Projets académique</a>
+        <a href="../index.html#liens">Liens</a>
+        <a href="../index.html#info">Informations</a>
+    </div>
+
+    <div class="hamburger" onclick="nav();" aria-label="Menu">
+        <div class="ligne"></div>
+        <div class="ligne"></div>
+        <div class="ligne"></div>
+    </div>
+</nav>
+
+<main>
+    <!-- HERO / PRÉSENTATION -->
+    <section class="presentation" id="presentation">
+        <div class="hero-grid contenu">
+            <div class="hero-profil">
+                <div class="avatar-wrapper">
+                    <img src="../ressources/me.jpg" alt="Photo de Mattéo Le Bot">
+                </div>
+                <div class="badge-stage">Disponible pour un stage/alternance</div>
+                <a href="./ressources/CV.pdf" target="_blank" id="cv">
+                    Télécharger mon CV
+                </a>
+            </div>
+
+            <div class="hero-texte">
+                <span class="surtitre">BUT Informatique • Parcours RACDV</span>
+                <h1>LE BOT Mattéo</h1>
+                <h2>Présentation</h2>
+
+                <div class="bio-paragraphes">
+                    <p>
+                        Je suis LE BOT Mattéo, j'ai 20 ans et suis actuellement en deuxième année d'IUT informatique à Sète,
+                        en spécialisation programmation et conception. J'ai commencé à m'intéresser à
+                        l'informatique au lycée notamment à travers la spécialité NSI.
+                    </p>
+                    <p>
+                        Par la suite, j'ai effectué la piscine d'entrée de l'école 42 où j'ai pu apprendre le
+                        C de manière intensive pendant un mois (juillet 2024) me confortant dans mon intérêt
+                        pour l'informatique.
+                    </p>
+                    <p>
+                        Afin d'appuyer mes connaissance et améliorer ma pratique, je me suis lancé dans de multiples projets
+                        occupant mon temps libre étant en lien avec mes passions comme le jeux vidéo, la musique et la cybersécurité.
+                    </p>
+                    <p class="call-to-action">
+                        Certains de ces projets sont en cours, en pause ou signalé comme étant terminé.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projets-personnels service" id="profilTHM_id">
+        <div>
+            <h3>Intéressé par la cybersécurité, j'entreprends un apprentissage via <p style="color: var(--accent-green-light)">tryHackme</p></h3>
+            <br>
+            <script src="https://tryhackme.com/badge/t/fc7272564981ef975e9f58c5fc3286f55442b437c9b40240efb649f7814ffa9d786196353dabb9af3accf1545dedde71?theme=dark"></script>
+            <br>
+            <a href="https://tryhackme.com/p/lebotm?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=c2a01d73f394&utm_source=copy&share_date=2026-11-30&sharerId=658173b8045e3981a3efcc58" class="btn-lien">Lien vers le profil</a>
+        </div>
+    </section>
+
+    <section class="projets-personnels">
+        <div>
+            <div>
+
+            </div>
+            <div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="infos" id="info">
+        <div class="infos-container">
+            <div class="infos-col">
+                <h2>Informations</h2>
+                <p>La première version officielle du site a été mise en ligne le 15/09/2026.</p>
+                <p>Dernière mise à jour effectuée le <b>30 novembre 2026</b>.</p>
+            </div>
+
+            <div class="infos-col liens-externes">
+                <div class="info-item">
+                    <span class="info-label">GitHub (projets personnels)</span>
+                    <a href="https://github.com/lebot-m" target="_blank">github.com/lebot-m</a>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">LinkedIn</span>
+                    <a href="https://www.linkedin.com/in/matteo-le-bot-9373363aa" target="_blank">linkedin.com/in/matteo-le-bot-9373363aa</a>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Mail</span>
+                    <p>matteolebot@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</main>
+
+<script src="src/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3"></script>
+
+<script>
+    (async function initCyberGlobe() {
+        const canvas = document.getElementById('cyber-globe');
+        const ctx = canvas.getContext('2d');
+
+        const size = 760;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.scale(dpr, dpr);
+
+        // Création du motif hachuré (style thème "Patterns" amCharts)
+        function createHatchPattern() {
+            const pCanvas = document.createElement('canvas');
+            const pSize = 8; // Espacement entre les hachures
+            pCanvas.width = pSize;
+            pCanvas.height = pSize;
+            const pCtx = pCanvas.getContext('2d');
+
+            pCtx.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+            pCtx.lineWidth = 1.2;
+            pCtx.beginPath();
+            pCtx.moveTo(0, pSize);
+            pCtx.lineTo(pSize, 0);
+            pCtx.moveTo(-pSize / 2, pSize / 2);
+            pCtx.lineTo(pSize / 2, -pSize / 2);
+            pCtx.moveTo(pSize / 2, pSize * 1.5);
+            pCtx.lineTo(pSize * 1.5, pSize / 2);
+            pCtx.stroke();
+
+            return ctx.createPattern(pCanvas, 'repeat');
+        }
+
+        const hatchPattern = createHatchPattern();
+
+        // Palette monochrome sombre (thème Patterns + dark=1)
+        const colors = {
+            bgSphere: '#090b0e',
+            graticule: 'rgba(148, 163, 184, 0.14)',
+            landFill: hatchPattern,
+            landStroke: 'rgba(241, 245, 249, 0.75)',
+            rimGlow: 'rgba(226, 232, 240, 0.25)'
+        };
+
+        // Mêmes paramètres d'inclinaison que ton URL (roll: 12 / -12, pitch: -16)
+        const projection = d3.geoOrthographic()
+            .scale(size * 0.44)
+            .translate([size / 2, size / 2])
+            .rotate([0, -16, -12]);
+
+        const path = d3.geoPath(projection, ctx);
+        const graticule = d3.geoGraticule10();
+
+        const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json');
+        const land = topojson.feature(world, world.objects.land);
+
+        function render() {
+            ctx.clearRect(0, 0, size, size);
+
+            // 1. Sphère sombre avec contour fin lumineux
+            ctx.save();
+            ctx.beginPath();
+            path({ type: 'Sphere' });
+            ctx.fillStyle = colors.bgSphere;
+            ctx.shadowColor = colors.rimGlow;
+            ctx.shadowBlur = 24;
+            ctx.fill();
+            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = 'rgba(241, 245, 249, 0.35)';
+            ctx.stroke();
+            ctx.restore();
+
+            // 2. Grille méridiens / parallèles discrète
+            ctx.beginPath();
+            path(graticule);
+            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = colors.graticule;
+            ctx.stroke();
+
+            // 3. Continents remplis avec le motif hachuré + contour net
+            ctx.beginPath();
+            path(land);
+            ctx.fillStyle = colors.landFill;
+            ctx.fill();
+            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = colors.landStroke;
+            ctx.stroke();
+        }
+
+        // Rotation pilotée par Anime.js (vitesse proche de 0.22 de ton URL)
+        const state = { lon: 0 };
+        anime({
+            targets: state,
+            lon: 360,
+            duration: 50000,
+            easing: 'linear',
+            loop: true,
+            update: () => {
+                projection.rotate([state.lon, -16, -12]);
+                render();
+            }
+        });
+    })();
+</script>
+</body>
+</html>
