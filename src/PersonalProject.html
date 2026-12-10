@@ -84,16 +84,90 @@
         </div>
     </section>
 
-    <section class="projets-personnels">
-        <div>
-            <div>
+    <!-- GRILLE DES PROJETS PERSONNELS (2 par ligne) -->
+    <section class="projets-grid-section" id="mes-projets-perso">
+        <div class="section-header">
+            <span class="surtitre">Réalisations libres</span>
+            <h2>Projets Personnels</h2>
+        </div>
 
-            </div>
-            <div>
+        <div class="projets-perso-grid">
+            <!-- PROJET 1 -->
+            <article class="carte-perso" onclick="ouvrirModal(this)"
+                     data-titre="Nuit de l'info 2026"
+                     data-media="../ressources/projets/NuitDeInfo2026.jpg"
+                     data-type="image"
+                     data-desc="Projet réalisé lors de la nuit de l'info édition 2026 où je me suis occupé des différentes salles du musée."
+                     data-techs="https://skillicons.dev/icons?i=git,
+                     https://skillicons.dev/icons?i=gitlab,
+                     https://skillicons.dev/icons?i=docker,
+                     https://skillicons.dev/icons?i=vuejs,
+                     https://skillicons.dev/icons?i=phpstorm"
+                     data-points="Architecture modulaire|Travail en équipe|Lien du site : https://webinfo.iutmontp.univ-montp2.fr/~nerrande/ndi2027-dev/#/"
+                     data-git="https://github.com/lebot-m">
+                <img src="../ressources/projets/NuitDeInfo2026.jpg" alt="Aperçu Projet 1" class="carte-img">
+                <div class="carte-contenu">
+                    <h3>Nuit de l'info 2026</h3>
+                    <p>Projet réalisé lors de la nuit de l'info édition 2026</p>
+                </div>
+            </article>
 
-            </div>
+            <!-- Projet 2 -->
+            <article class="carte-perso" onclick="ouvrirModal(this)"
+                     data-titre="Jeu 3D (Version Web)"
+                     data-media="../ressources/wasm/index.html"
+                     data-type="wasm"
+                     data-desc="Projet de jeu vidéo 3D réalisé en C (utilisant la bibliothèque raylib).
+                     Le modèle du personnage ainsi que les animations ont été importées depuis mixamo et la gestions
+                     des collisions est très fortement inspirée par Trimurdev.
+                     Version testable directement dans le navigateur compilée en WebAssembly (déplacements en WASD)."
+                     data-techs="https://skillicons.dev/icons?i=c,
+                        https://skillicons.dev/icons?i=vim"
+                     data-points="Compilation C vers WebAssembly via Emscripten|Rendu WebGL via raylib"
+                     data-git="https://github.com/lebot-m">
+                <img src="../ressources/projets/3DGame.png" alt="Aperçu" class="carte-img">
+                <div class="carte-contenu">
+                    <h3>3D Game (WASM)</h3>
+                    <p>Cliquez pour lancer le programme directement dans la fenêtre.</p>
+                </div>
+            </article>
+
+            <!-- Projet 3 -->
+            <article class="carte-perso" onclick="ouvrirModal(this)"
+                     data-titre="Site 3D"
+                     data-media="https://lebot-m.github.io/site-3D/"
+                     data-type="web"
+                     data-desc="Site web en 3D."
+                     data-techs="https://skillicons.dev/icons?i=vite,
+    https://skillicons.dev/icons?i=nodejs,
+    https://skillicons.dev/icons?i=html,
+    https://skillicons.dev/icons?i=css,
+    https://skillicons.dev/icons?i=blender"
+                     data-points="Exportation de modèles 3D pour du web|Implémentation d'une nouvelle technologie (découverte de vite)"
+                     data-git="https://github.com/lebot-m">
+                <img src="../ressources/projets/tourEnRuine.png" alt="Aperçu Projet" class="carte-img">
+                <div class="carte-contenu">
+                    <h3>Nuit de l'info 2026</h3>
+                    <p>Cliquez pour tester le site directement dans la fenêtre.</p>
+                </div>
+            </article>
         </div>
     </section>
+
+    <!-- FENÊTRE MODALE (Unique pour tous les projets) -->
+    <div id="projet-modal" class="modal-overlay" onclick="if(event.target===this) fermerModal()">
+        <div class="modal-box">
+            <div id="modal-media"></div>
+            <h3 id="modal-titre"></h3>
+            <p id="modal-desc"></p>
+            <div id="modal-techs" class="modal-techs"></div>
+            <ul id="modal-points" class="liste-competences"></ul>
+            <div class="modal-actions">
+                <a id="modal-git" href="#" target="_blank" class="btn-lien">Voir le dépôt Git</a>
+                <button onclick="fermerModal()" class="btn-retour">Retour</button>
+            </div>
+        </div>
+    </div>
 
     <footer class="infos" id="info">
         <div class="infos-container">
@@ -123,7 +197,7 @@
     </footer>
 </main>
 
-<script src="src/script.js"></script>
+<script src="script.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="https://unpkg.com/topojson-client@3"></script>

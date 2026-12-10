@@ -75,3 +75,37 @@ function nav() {
         }
     });
 })();
+
+function ouvrirModal(card) {
+    const d = card.dataset;
+    document.getElementById('modal-titre').textContent = d.titre;
+    document.getElementById('modal-desc').textContent = d.desc;
+    document.getElementById('modal-git').href = d.git;
+
+    // Image, GIF ou Vidéo
+    const mediaBox = document.getElementById('modal-media');
+    if (d.type === 'video') {
+        mediaBox.innerHTML = `<video src="${d.media}" controls autoplay loop muted></video>`;
+    } else if (d.type === 'web' || d.type === 'wasm') {
+        mediaBox.innerHTML = `<iframe src="${d.media}" frameborder="0" allowfullscreen></iframe>`;
+    } else {
+        mediaBox.innerHTML = `<img src="${d.media}" alt="${d.titre}">`;
+    }
+
+    // Icônes des technologies (séparées par des virgules)
+    document.getElementById('modal-techs').innerHTML = d.techs
+        ? d.techs.split(',').map(src => `<img src="${src.trim()}" alt="Tech">`).join('')
+        : '';
+
+    // Points techniques (séparés par |)
+    document.getElementById('modal-points').innerHTML = d.points
+        ? d.points.split('|').map(pt => `<li>${pt.trim()}</li>`).join('')
+        : '';
+
+    document.getElementById('projet-modal').classList.add('active');
+}
+
+function fermerModal() {
+    document.getElementById('projet-modal').classList.remove('active');
+    document.getElementById('modal-media').innerHTML = ''; // Stoppe la vidéo à la fermeture
+}
